@@ -44,6 +44,7 @@ export default function ContactPage() {
     const email = emailInput ?? user?.email ?? '';
     const [subject, setSubject] = useState('');
     const [message, setMessage] = useState('');
+    const [consent, setConsent] = useState(false);
 
     // États UI
     const [errors, setErrors] = useState({});
@@ -87,6 +88,11 @@ export default function ContactPage() {
             newErrors.message = "Сообщение не может превышать 2000 символов.";
         }
 
+        // Consentement obligatoire au traitement des données personnelles
+        if (!consent) {
+            newErrors.consent = "Необходимо согласие на обработку персональных данных";
+        }
+
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
@@ -111,7 +117,7 @@ export default function ContactPage() {
             const response = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email, subject, message }),
+                body: JSON.stringify({ name, email, subject, message, consent }),
             });
 
             if (!response.ok) {
@@ -220,6 +226,21 @@ export default function ContactPage() {
                                         </span>
                                     </div>
                                 </div>
+
+                                {/* Consentement obligatoire au traitement des données personnelles */}
+                                <div className="flex items-start gap-2">
+                                    <input
+                                        type="checkbox"
+                                        id="consent"
+                                        checked={consent}
+                                        onChange={e => setConsent(e.target.checked)}
+                                        className="mt-0.5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+                                    />
+                                    <label htmlFor="consent" className="text-sm text-gray-700">
+                                        Я согласен на <Link href="/mentions-legales" className="underline">обработку персональных данных</Link> в соответствии с политикой конфиденциальности.
+                                    </label>
+                                </div>
+                                {errors.consent && <p className="text-red-500 text-sm">{errors.consent}</p>}
 
                                 {/* Bouton Submit */}
                                 <Button type="submit" disabled={isSubmitting} className="w-full">

@@ -41,3 +41,8 @@ yarn-error.log*
 
 # Local SQLite database
 /local-data/
+
+# Local test artifacts (session cookies, debug pages)
+cookies.txt
+node22.html
+nodedir.html

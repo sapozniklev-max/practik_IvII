@@ -46,7 +46,7 @@ export async function POST(request) {
     try {
         // Extraction des données du body
         const body = await request.json();
-        const { name, email, subject, message } = body;
+        const { name, email, subject, message, consent } = body;
 
         // ==================== VALIDATION ====================
         const errors = [];
@@ -69,6 +69,11 @@ export async function POST(request) {
 
         if (message && message.length > 2000) {
             errors.push("Сообщение не может превышать 2000 символов.");
+        }
+
+        // Consentement obligatoire au traitement des données personnelles (152-ФЗ)
+        if (!consent) {
+            errors.push("Необходимо согласие на обработку персональных данных");
         }
 
         // Si erreurs de validation, retourner 400

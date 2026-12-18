@@ -33,6 +33,7 @@ export default function FeedbackPrompt() {
                     email: values.get('email'),
                     message: values.get('message'),
                     subject: 'Отзыв о сайте',
+                    consent: values.get('consent') === 'on',
                 }),
             });
             if (!response.ok) throw new Error('Не удалось сохранить отзыв. Проверьте поля и попробуйте ещё раз.');
@@ -60,6 +61,10 @@ export default function FeedbackPrompt() {
                 </label>
                 <label className="block text-sm font-medium">Ваш отзыв
                     <textarea name="message" required minLength={20} maxLength={2000} rows={3} className="mt-1 w-full resize-y rounded-md border border-gray-300 px-3 py-2 font-normal" />
+                </label>
+                <label className="flex items-start gap-2 text-sm text-gray-700">
+                    <input name="consent" type="checkbox" required className="mt-0.5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600" />
+                    <span>Я согласен на <a href="/mentions-legales" className="underline">обработку персональных данных</a> в соответствии с политикой конфиденциальности.</span>
                 </label>
                 {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                 <button disabled={saving} className="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">{saving ? 'Сохранение…' : 'Отправить отзыв'}</button>
